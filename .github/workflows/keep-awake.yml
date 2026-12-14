@@ -14,5 +14,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium
       - run: python .github/scripts/keep_awake.py
