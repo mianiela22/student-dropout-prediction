@@ -85,7 +85,6 @@ student-dropout-prediction/
 ├── app.py              # Streamlit demo app
 ├── data/               # Dataset (CSV)
 ├── notebooks/          # Jupyter notebooks (EDA, modeling)
-├── src/                # Reusable Python modules
 ├── figures/            # Saved visualizations
 ├── requirements.txt    # Python dependencies
 └── README.md
@@ -107,6 +106,6 @@ streamlit run app.py
 
 ## Author
 
-**Mirla Irias** — Data Science & Mathematics, University of Miami | M.S. Data Science, Rice University (incoming)
+**Mirla Irías Carbajal** · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami
 
-- GitHub: [@mianiela22](https://github.com/mianiela22)
+[Portfolio](https://mianiela22.github.io/mirla-s-portafolio/) · [LinkedIn](https://www.linkedin.com/in/mirla-irias-carbajal-917168295/) · [GitHub](https://github.com/mianiela22)
