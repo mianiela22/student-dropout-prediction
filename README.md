@@ -3,6 +3,8 @@
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://student-dropout-prediction-mianiela22.streamlit.app)
 [![Tests](https://github.com/mianiela22/student-dropout-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/mianiela22/student-dropout-prediction/actions/workflows/tests.yml)
 
+> **Live app:** hosted free on Streamlit Community Cloud. If you see a sleep screen, click **"Yes, get this app back up!"** and give it about 30 seconds.
+
 Predicting which university students are at risk of dropping out using machine learning, so institutions can intervene early and improve retention.
 
 ## The Problem
