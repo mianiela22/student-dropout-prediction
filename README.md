@@ -1,6 +1,7 @@
 # Student Dropout Prediction
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://student-dropout-prediction-mianiela22.streamlit.app)
+[![Tests](https://github.com/mianiela22/student-dropout-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/mianiela22/student-dropout-prediction/actions/workflows/tests.yml)
 
 Predicting which university students are at risk of dropping out using machine learning, so institutions can intervene early and improve retention.
 
@@ -83,6 +84,8 @@ streamlit run app.py
 ```
 student-dropout-prediction/
 ├── app.py              # Streamlit demo app
+├── dropout_model.py    # Data prep, feature groups and model training (used by the app)
+├── tests/              # pytest suite, run on every push by GitHub Actions
 ├── data/               # Dataset (CSV)
 ├── notebooks/          # Jupyter notebooks (EDA, modeling)
 ├── figures/            # Saved visualizations
@@ -103,6 +106,24 @@ jupyter notebook
 # Run the interactive demo
 streamlit run app.py
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The 21 tests check that:
+
+- **Data prep** drops still-enrolled students (3,630 rows remain) and builds a binary dropout target with no missing values.
+- **No leakage:** the early-warning model never sees semester-2 or macroeconomic data, and the target is never a feature.
+- **The split** is stratified and reproducible.
+- **Results match this README:** AUC 0.948 for the early-warning model with at least 88% recall, and AUC 0.973 for the full model.
+- **Predictions behave sensibly:** probabilities stay between 0 and 1, and passing more semester-1 courses lowers a student's risk.
+- **The Streamlit app** runs and shows a prediction for both models.
+
+GitHub Actions runs them on every push and pull request.
 
 ## Author
 

@@ -1,48 +1,20 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
 import shap
+
+from dropout_model import load_data, risk_band, split, train_models
 
 st.set_page_config(page_title="Student Dropout Predictor", page_icon="🎓", layout="wide")
 
 @st.cache_resource
 def load_models():
-    df = pd.read_csv("data/data.csv", sep=";")
-    df = df[df["Target"] != "Enrolled"].copy()
-    df["Target"] = (df["Target"] == "Dropout").astype(int)
-
-    X = df.drop(columns=["Target"])
-    y = df["Target"]
-
-    sem2_cols = [c for c in X.columns if "2nd sem" in c]
-    sem1_cols = [c for c in X.columns if "1st sem" in c]
-    macro_cols = ["Unemployment rate", "Inflation rate", "GDP"]
-    enrollment_cols = [c for c in X.columns if c not in sem1_cols + sem2_cols + macro_cols]
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
-    )
-
-    models = {}
-    scenarios = {
-        "Early Warning (Semester 1)": enrollment_cols + sem1_cols,
-        "Full Model (All Semesters)": list(X.columns),
-    }
-
-    for name, cols in scenarios.items():
-        scaler = StandardScaler()
-        X_tr = scaler.fit_transform(X_train[cols])
-        model = LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42)
-        model.fit(X_tr, y_train)
-        explainer = shap.LinearExplainer(model, X_tr)
-        models[name] = {
-            "model": model, "scaler": scaler, "explainer": explainer, "features": cols,
-        }
-
-    return models, X.columns.tolist(), df
+    df = load_data()
+    X_train, X_test, y_train, y_test = split(df)
+    models = train_models(X_train, y_train)
+    for entry in models.values():
+        entry["explainer"] = shap.LinearExplainer(entry["model"], entry["X_train_scaled"])
+    return models, X_train.columns.tolist(), df
 
 models, all_features, df = load_models()
 
@@ -141,10 +113,11 @@ st.subheader("Prediction")
 result_col1, result_col2 = st.columns([1, 2])
 
 with result_col1:
-    if dropout_prob >= 0.7:
+    band = risk_band(dropout_prob)
+    if band == "high":
         st.error(f"### ⚠️ High Risk: {dropout_prob:.0%}")
         st.markdown("This student profile shows **high dropout risk**. Immediate advising intervention recommended.")
-    elif dropout_prob >= 0.4:
+    elif band == "moderate":
         st.warning(f"### ⚡ Moderate Risk: {dropout_prob:.0%}")
         st.markdown("This student profile shows **moderate dropout risk**. Proactive check-in recommended.")
     else:
