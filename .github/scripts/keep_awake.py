@@ -14,7 +14,8 @@ WAKE_BUTTON = "button:has-text('get this app back up')"
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        # GitHub-hosted Ubuntu runners come with Google Chrome, so no browser download is needed
+        browser = p.chromium.launch(channel="chrome")
         page = browser.new_page()
         page.goto(APP_URL, wait_until="domcontentloaded", timeout=60_000)
         page.wait_for_timeout(10_000)
